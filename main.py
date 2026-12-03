@@ -25,9 +25,14 @@ class JokeAssembler:
         self._setup = setup
         self._punch = punch
 
+    @staticmethod
+    def join_fragments(setup, punch):
+        """Join setup and punchline with exactly one space between them."""
+        return setup + " " + punch
+
     def assemble(self):
         """Return the complete one-line joke."""
-        return self._setup + " " + self._punch
+        return self.join_fragments(self._setup, self._punch)
 
     def check_gate(self, line):
         """Return a list of gate violations; empty means the line passes."""
@@ -43,6 +48,10 @@ class JokeAssembler:
             )
         elif "\n" in line or "\r" in line:
             problems.append("entry must be a single line")
+        elif line != line.strip():
+            problems.append("entry has leading or trailing whitespace")
+        elif not line.endswith("."):
+            problems.append("entry must end with a period")
         return problems
 
 
